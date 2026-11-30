@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Peminjaman Barang Kampus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏫 Peminjaman Kampus</h2>
+                <p>Sistem Peminjaman Barang</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Menu Utama</div>
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="items.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Daftar Barang
+                </a>
+                <a href="loans.html" class="nav-link">
+                    <span class="nav-icon">📋</span> Peminjaman
+                </a>
+
+                <div class="nav-section-title">Akun</div>
+                <a href="profile.html" class="nav-link">
+                    <span class="nav-icon">👤</span> Profil
+                </a>
+                <a href="#" class="nav-link" id="logoutBtn">
+                    <span class="nav-icon">🚪</span> Logout
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="sidebarUserAvatar">A</div>
+                    <div>
+                        <div class="user-name" id="sidebarUserName">User</div>
+                        <div class="user-role" id="sidebarUserRole">Role</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="hamburger" id="hamburgerBtn">☰</button>
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <span id="headerUserName">Halo!</span>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div id="alertContainer"></div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">📦</div>
+                        <div class="stat-info">
+                            <h3 id="totalItems">0</h3>
+                            <p>Total Barang</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">✅</div>
+                        <div class="stat-info">
+                            <h3 id="availableItems">0</h3>
+                            <p>Barang Tersedia</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">📋</div>
+                        <div class="stat-info">
+                            <h3 id="totalLoans">0</h3>
+                            <p>Total Peminjaman</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">⏳</div>
+                        <div class="stat-info">
+                            <h3 id="activeLoans">0</h3>
+                            <p>Peminjaman Aktif</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Grid -->
+                <div class="content-grid">
+                    <!-- Recent Items -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>📦 Barang Terbaru</h3>
+                            <a href="items.html" class="btn btn-sm btn-outline">Lihat Semua</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Barang</th>
+                                            <th>Kategori</th>
+                                            <th>Stok</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentItemsBody">
+                                        <tr><td colspan="4" class="text-center text-muted">Memuat...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Loans -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>📋 Peminjaman Terbaru</h3>
+                            <a href="loans.html" class="btn btn-sm btn-outline">Lihat Semua</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Barang</th>
+                                            <th>Tgl Pinjam</th>
+                                            <th>Tgl Kembali</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentLoansBody">
+                                        <tr><td colspan="4" class="text-center text-muted">Memuat...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

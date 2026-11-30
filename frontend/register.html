@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Sistem Peminjaman Barang Kampus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <div class="icon">🏫</div>
+                <h1>Peminjaman Barang Kampus</h1>
+                <p>Buat akun baru untuk memulai</p>
+            </div>
+
+            <!-- Messages -->
+            <div id="registerError" class="alert alert-danger" style="display:none;">
+                <span>❌</span> <span></span>
+            </div>
+            <div id="registerSuccess" class="alert alert-success" style="display:none;">
+                <span>✅</span> <span></span>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Minimal 5 karakter" required minlength="5">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Register</button>
+            </form>
+
+            <p class="text-center mt-20" style="font-size:0.875rem;">
+                Sudah punya akun? <a href="index.html">Login di sini</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initRegisterPage();
+        });
+    </script>
+</body>
+</html>

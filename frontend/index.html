@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistem Peminjaman Barang Kampus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">
+                <div class="icon">🏫</div>
+                <h1>Peminjaman Barang Kampus</h1>
+                <p>Silakan login untuk melanjutkan</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="loginError" class="alert alert-danger" style="display:none;">
+                <span>❌</span> <span id="loginErrorText"></span>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Masukkan email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+
+            <p class="text-center mt-20" style="font-size:0.875rem;">
+                Belum punya akun? <a href="register.html">Daftar di sini</a>
+            </p>
+
+            <div style="margin-top:24px; padding-top:16px; border-top:1px solid #E2E8F0;">
+                <p style="font-size:0.75rem; color:#64748B; text-align:center;">
+                    <strong>Akun Demo:</strong><br>
+                    Admin: admin@kampus.ac.id / admin123<br>
+                    Mahasiswa: budi@mahasiswa.ac.id / budi123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initLoginPage();
+        });
+    </script>
+</body>
+</html>

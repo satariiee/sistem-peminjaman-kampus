@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Sistem Peminjaman Barang Kampus</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <div class="sidebar-overlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏫 Peminjaman Kampus</h2>
+                <p>Sistem Peminjaman Barang</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Menu Utama</div>
+                <a href="dashboard.html" class="nav-link">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a>
+                <a href="items.html" class="nav-link">
+                    <span class="nav-icon">📦</span> Daftar Barang
+                </a>
+                <a href="loans.html" class="nav-link">
+                    <span class="nav-icon">📋</span> Peminjaman
+                </a>
+                <div class="nav-section-title">Akun</div>
+                <a href="profile.html" class="nav-link">
+                    <span class="nav-icon">👤</span> Profil
+                </a>
+                <a href="#" class="nav-link" id="logoutBtn">
+                    <span class="nav-icon">🚪</span> Logout
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar" id="sidebarUserAvatar">A</div>
+                    <div>
+                        <div class="user-name" id="sidebarUserName">User</div>
+                        <div class="user-role" id="sidebarUserRole">Role</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="hamburger" id="hamburgerBtn">☰</button>
+                    <h2>Profil Pengguna</h2>
+                </div>
+                <div class="header-right">
+                    <span id="headerUserName">Halo!</span>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div id="alertContainer"></div>
+
+                <div class="card profile-card">
+                    <div class="card-body">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profileAvatar">A</div>
+                            <div class="profile-info">
+                                <h2 id="profileName">Nama Pengguna</h2>
+                                <p id="profileRole">Role</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-details">
+                            <div class="profile-field">
+                                <span class="field-label">ID Pengguna</span>
+                                <span class="field-value" id="profileId">-</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="field-label">Nama Lengkap</span>
+                                <span class="field-value" id="profileNama">-</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="field-label">Email</span>
+                                <span class="field-value" id="profileEmail">-</span>
+                            </div>
+                            <div class="profile-field">
+                                <span class="field-label">Role</span>
+                                <span class="field-value" id="profileRoleDetail">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-20" style="max-width:600px;">
+                    <div class="card-body">
+                        <div class="alert alert-info" style="margin-bottom:0;">
+                            <span>ℹ️</span>
+                            <div>
+                                <strong>Catatan Keamanan</strong><br>
+                                <span style="font-size:0.8rem;">Autentikasi pada aplikasi ini merupakan implementasi pembelajaran dan belum ditujukan untuk lingkungan produksi. Jangan menggunakan password sungguhan.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            initProfilePage();
+            setupSidebar();
+        });
+    </script>
+</body>
+</html>
